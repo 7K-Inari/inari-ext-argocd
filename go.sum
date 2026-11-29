@@ -18,6 +18,8 @@ github.com/7K-Inari/inari-api v0.7.0-f0bdbad h1:i3g0D1MHUD6iQw2V8kyhSp0lB4+dpi41
 github.com/7K-Inari/inari-api v0.7.0-f0bdbad/go.mod h1:zvM4oYFSntc8y2stEehqz4UsS4AzyZuKxLL8gpbV3YM=
 github.com/7K-Inari/inari-api v0.7.0 h1:jO6wEH6biLrgzW0vlZ6OkRlj1/HYCCL5Xv3Jnn3eOIg=
 github.com/7K-Inari/inari-api v0.7.0/go.mod h1:7g/rhMnq2gWf64r/JwBVDBzwGR655zHyMD8uwkPHSys=
+github.com/7K-Inari/inari-api v0.8.0 h1:oarXh6k9kSU5/Si7qAW6HOjp8enAbheVMzYzORKdHoY=
+github.com/7K-Inari/inari-api v0.8.0/go.mod h1:UWpuqm/EHxZvBCQiXfRZISGHn36CEcN5w6SAEH6PnNE=
 github.com/7K-Inari/inari-plugin-sdk v1.2.1-fcf64d4 h1:fD0d0ywiPktK1IcJMy7CiRKcwM3+U47iUESrea+N4rc=
 github.com/7K-Inari/inari-plugin-sdk v1.2.1-fcf64d4/go.mod h1:ENBAHP7eemDvNppjpb8gaUoS026ATtCgW0HYWBOeD5s=
 github.com/7K-Inari/inari-plugin-sdk v1.2.1-ffb897b h1:o9fOFXj9mSWzWq7mLgn4yVBWgc6jFYolZwlgoFvVxR0=
