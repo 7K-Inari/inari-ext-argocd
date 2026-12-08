@@ -3,7 +3,7 @@ module github.com/7K-Inari/inari-ext-argocd
 go 1.26.3
 
 require (
-	connectrpc.com/connect/v2 v2.0.2
+	connectrpc.com/connect/v2 v2.1.0
 	github.com/7K-Inari/inari-api v0.8.0
 	github.com/7K-Inari/inari-plugin-sdk v1.2.1-ffb897b
 	google.golang.org/grpc v1.85.0
