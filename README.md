@@ -60,6 +60,45 @@ Backend config (env): `INARI_AGENT_GATEWAY_ADDR` (required in prod),
 `INARI_AGENT_GATEWAY_INSECURE`, `INARI_AGENT_GATEWAY_TLS_NAME`,
 `INARI_MANAGED_PROJECTS` (default `inari`), `INARI_ACTION_TIMEOUT`.
 
+### Backend invocation metrics
+
+Both backend entrypoints use the SDK's per-plugin terminal `Invoke` recorder for
+`inari.extension.invocation.duration` (seconds histogram with
+`command_ack_seconds_v1` buckets) and `inari.extension.invocations` (monotonic
+counter). All four declared actions carry only normalized
+`extension/action/result/code` data-point labels plus the four approved resource
+identity labels. Request/auth/tenant/cluster/command/resource identity,
+payloads, repository/application names, raw URLs, tokens, and error messages are
+never metric labels.
+
+Telemetry is disabled by default and has no global port or monitoring-backend
+dependency:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `INARI_EXTENSION_METRICS_ADDR` | Empty | Optional extension-owned private Prometheus listen address. |
+| `INARI_EXTENSION_METRICS_OTLP_ENDPOINT` | Empty | Optional explicit OTLP/HTTP endpoint; export is asynchronous and fail-open. |
+| `INARI_EXTENSION_INSTANCE_ID` | Hostname fallback | Deployment-instance resource identity. |
+| `INARI_DEPLOYMENT_ENVIRONMENT` | `development` | `ci`, `e2e`, `development`, `staging`, or `production`. |
+
+The extension-specific settings deliberately ignore inherited
+`INARI_METRICS_ADDR` and server OTLP endpoint settings. The SDK never installs a
+process-global provider. Setup/export/listener failures degrade only telemetry,
+and shutdown is bounded. See the SDK's `docs/metrics.md` for the full contract.
+
+In dial mode, `INARI_HTTP_ADDR` remains the application/Connect listener and
+does **not** serve `/metrics`. Set a separate deployer-selected address, for
+example `INARI_EXTENSION_METRICS_ADDR=127.0.0.1:9095`, and scrape
+`http://127.0.0.1:9095/metrics`. Do not expose that listener through the public
+extension endpoint or a public route; no collector is provisioned.
+
+The in-process dogfood scenarios currently prove nine success/error/unknown
+outcome label sets (126 custom series) and a four-action dial success scrape
+(56 custom series). The canonical 224-series figure is a planning estimate, not
+a hard cap. The conservative fixed-ArgoCD bound is 40 valid label sets / 560
+custom series. These are test measurements, not production usage or a readiness
+verdict.
+
 ### Authentication (per-user OIDC SSO sessions)
 
 The extension declares `oidc-sso-session` (provider key `argocd`) via the
