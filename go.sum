@@ -34,6 +34,8 @@ github.com/7K-Inari/inari-plugin-sdk v1.2.1 h1:92Xnku84djDqcA85SmcNKHxuD5ICgeJ0B
 github.com/7K-Inari/inari-plugin-sdk v1.2.1/go.mod h1:CPlSIBylwF5v+6PXru9tTgF8KtQ16vRb0gD/eF5+Gds=
 github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228202843-6ab55cfb23dd h1:ozDk30SZRG2Zwq7A5IwDu67+ccLNnSUscckCFkMgBEU=
 github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228202843-6ab55cfb23dd/go.mod h1:vxR1GESm7qNpaOTJW3yqnGKvchF9y/M6KeLvSvIWrrI=
+github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228204841-3bd92f35d0f8 h1:AQW9B3ejT8s7F2TKkl+FUBfH+2NTMLfZVq+rhwipgeg=
+github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228204841-3bd92f35d0f8/go.mod h1:vxR1GESm7qNpaOTJW3yqnGKvchF9y/M6KeLvSvIWrrI=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=

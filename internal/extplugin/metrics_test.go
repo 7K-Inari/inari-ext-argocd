@@ -162,7 +162,7 @@ func TestCanonicalMetricContract(t *testing.T) {
 			t.Errorf("unexpected outcome %q with labels %v", key, labels)
 		}
 		delete(wantOutcomes, key)
-		if labels["extension"] != "inari-ext-argocd" && labels["action"] != "other" {
+		if labels["extension"] != "inari-ext-argocd" {
 			t.Errorf("extension = %q, want canonical identity", labels["extension"])
 		}
 	}
