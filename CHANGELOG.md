@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/7K-Inari/inari-ext-argocd/compare/v1.0.0...v1.1.0) (2026-12-29)
+
+
+### Features
+
+* **metrics:** prove ArgoCD extension RED telemetry ([#153](https://github.com/7K-Inari/inari-ext-argocd/issues/153)) ([2995f05](https://github.com/7K-Inari/inari-ext-argocd/commit/2995f055b1b32f84fb12bdcb92198686aa42012b))
+
 ## [1.0.0](https://github.com/7K-Inari/inari-ext-argocd/compare/v0.3.1...v1.0.0) (2026-11-13)
 
 
