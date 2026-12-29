@@ -5,7 +5,7 @@ go 1.26.3
 require (
 	connectrpc.com/connect/v2 v2.2.0
 	github.com/7K-Inari/inari-api v0.9.0
-	github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228233029-0dfdc69985c1
+	github.com/7K-Inari/inari-plugin-sdk v1.2.2-d9c8ecf
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )

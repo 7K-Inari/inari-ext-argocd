@@ -32,6 +32,8 @@ github.com/7K-Inari/inari-plugin-sdk v1.2.1-ffb897b h1:o9fOFXj9mSWzWq7mLgn4yVBWg
 github.com/7K-Inari/inari-plugin-sdk v1.2.1-ffb897b/go.mod h1:Bsz2uG04WGlzUvaIkz9eOhSLYIKRQZnOzVhbv53QTJc=
 github.com/7K-Inari/inari-plugin-sdk v1.2.1 h1:92Xnku84djDqcA85SmcNKHxuD5ICgeJ0BGBT67hd0tI=
 github.com/7K-Inari/inari-plugin-sdk v1.2.1/go.mod h1:CPlSIBylwF5v+6PXru9tTgF8KtQ16vRb0gD/eF5+Gds=
+github.com/7K-Inari/inari-plugin-sdk v1.2.2-d9c8ecf h1:Mas6/O0wjlMGCPFjY/4cFM9hGkpGdWEHD1a6SeQzweM=
+github.com/7K-Inari/inari-plugin-sdk v1.2.2-d9c8ecf/go.mod h1:QN8fLmIC9dbYQ9PksZ+Tx4rSiXQVUipJdMJ9yH/dSOE=
 github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228202843-6ab55cfb23dd h1:ozDk30SZRG2Zwq7A5IwDu67+ccLNnSUscckCFkMgBEU=
 github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228202843-6ab55cfb23dd/go.mod h1:vxR1GESm7qNpaOTJW3yqnGKvchF9y/M6KeLvSvIWrrI=
 github.com/7K-Inari/inari-plugin-sdk v1.4.0-ffb897b.0.20261228204841-3bd92f35d0f8 h1:AQW9B3ejT8s7F2TKkl+FUBfH+2NTMLfZVq+rhwipgeg=
