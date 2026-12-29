@@ -29,6 +29,8 @@ type Config struct {
 	// Gateway is the Agent Gateway client. Nil fails closed: all actions
 	// return CodeUnavailable.
 	Gateway gateway.Gateway
+	// Metrics is optional extension-owned SDK telemetry. Nil is a no-op.
+	Metrics *pluginsdk.Metrics
 	// Scoping restricts which ArgoCD projects the extension may touch.
 	Scoping argocd.Scoping
 	// Timeout bounds one round-trip through the agent. Defaults to
@@ -55,6 +57,7 @@ type Result struct {
 func Build(cfg Config) (*pluginsdk.Plugin, error) {
 	p := pluginsdk.New(Info,
 		pluginsdk.WithHealthChecker(health{cfg.Gateway}),
+		pluginsdk.WithMetrics(cfg.Metrics),
 		// Downstream auth declaration (plan §5.8, extension OIDC
 		// pass-through): the control plane resolves the caller's per-user
 		// ArgoCD SSO session and injects it as connection metadata;

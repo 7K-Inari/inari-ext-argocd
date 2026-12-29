@@ -35,10 +35,16 @@ func main() {
 }
 
 func run(ctx context.Context) error {
+	metrics, metricsErr := extplugin.NewMetricsFromEnv()
+	if metricsErr != nil {
+		log.Printf("optional extension metrics degraded: %v", metricsErr)
+	}
+	defer extplugin.ShutdownMetrics(metrics)
 	cfg := extplugin.Config{
 		Scoping: argocd.Scoping{ManagedProjects: managedProjects()},
 		Timeout: actionTimeout(),
 	}
+	cfg.Metrics = metrics
 
 	// Fail closed by design: without a gateway address the plugin still
 	// serves (so the host sees a healthy handshake and clear capability

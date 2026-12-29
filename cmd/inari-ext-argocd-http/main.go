@@ -16,11 +16,14 @@ package main
 
 import (
 	"context"
+	"errors"
 	"io"
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
 	"strings"
+	"syscall"
 	"time"
 
 	"connectrpc.com/connect/v2"
@@ -36,16 +39,24 @@ import (
 )
 
 func main() {
-	if err := run(); err != nil {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx); err != nil {
 		log.Fatalf("inari-ext-argocd-http: %v", err)
 	}
 }
 
-func run() error {
+func run(ctx context.Context) error {
+	metrics, metricsErr := extplugin.NewMetricsFromEnv()
+	if metricsErr != nil {
+		log.Printf("optional extension metrics degraded: %v", metricsErr)
+	}
+	defer extplugin.ShutdownMetrics(metrics)
 	cfg := extplugin.Config{
 		Scoping: argocd.Scoping{ManagedProjects: managedProjects()},
 		Timeout: actionTimeout(),
 	}
+	cfg.Metrics = metrics
 	if addr := os.Getenv("INARI_AGENT_GATEWAY_ADDR"); addr != "" {
 		gw, err := gateway.Dial(gateway.Config{
 			Addr:               addr,
@@ -67,20 +78,41 @@ func run() error {
 		return err
 	}
 
-	mux := http.NewServeMux()
-	// Contract surface (Verify handshake, health, capabilities).
-	rpcServer := connect.NewServer()
-	pluginv1connect.RegisterPluginContractServiceHandler(rpcServer, connectAdapter{s: pluginsdk.NewGRPCService(p)})
-	connecthttp.Mount(mux, rpcServer)
-	// Proxy surface: POST /actions/<action>.
-	mux.HandleFunc("/actions/", actionsHandler(p))
+	mux := newDialMux(p)
 
 	addr := os.Getenv("INARI_HTTP_ADDR")
 	if addr == "" {
 		addr = ":8080"
 	}
 	log.Printf("inari-ext-argocd-http: dial mode listening on %s (contract at /%s/)", addr, pluginv1connect.PluginContractServiceName)
-	return http.ListenAndServe(addr, mux) //nolint:gosec // test/dev server; platform deployments sit behind the control-plane proxy
+	server := &http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	errCh := make(chan error, 1)
+	go func() {
+		if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			errCh <- err
+			return
+		}
+		errCh <- nil
+	}()
+	var serveErr error
+	select {
+	case serveErr = <-errCh:
+	case <-ctx.Done():
+	}
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	return errors.Join(serveErr, server.Shutdown(shutdownCtx))
+}
+
+func newDialMux(p *pluginsdk.Plugin) *http.ServeMux {
+	mux := http.NewServeMux()
+	// Contract surface (Verify handshake, health, capabilities).
+	rpcServer := connect.NewServer()
+	pluginv1connect.RegisterPluginContractServiceHandler(rpcServer, connectAdapter{s: pluginsdk.NewGRPCService(p)})
+	connecthttp.Mount(mux, rpcServer)
+	// Proxy surface: POST /actions/<action>. Metrics never joins this mux.
+	mux.HandleFunc("/actions/", actionsHandler(p))
+	return mux
 }
 
 // connectAdapter bridges the SDK's gRPC-shaped service to the ConnectRPC
